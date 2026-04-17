@@ -1,0 +1,13 @@
+load("@rules_rust//crate_universe:defs.bzl", "crates_vendor")
+
+crates_vendor(
+    name = "update-repos",
+    cargo_lockfile = "//:Cargo.lock",
+    manifests = [
+        "//:Cargo.toml",
+        "//crate_with_buildrs:Cargo.toml",
+        "//crate_without_buildrs:Cargo.toml",
+    ],
+    repository_name = "crate_index",
+    vendor_path = "crates",
+)

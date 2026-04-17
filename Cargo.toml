@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "crate_with_buildrs",
+    "crate_without_buildrs",
+]
+resolver = "2"

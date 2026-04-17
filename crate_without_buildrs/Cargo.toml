@@ -1,0 +1,10 @@
+[package]
+name = "crate_without_buildrs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+# Same crate-types as `crate_with_buildrs`, but no build.rs.
+# This crate is the negative control — it should NOT get a dangling alias.
+crate-type = ["rlib", "staticlib"]

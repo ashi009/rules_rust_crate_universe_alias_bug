@@ -1,0 +1,13 @@
+[package]
+name = "crate_with_buildrs"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+# Triggering the bug requires *any* crate-type that yields a
+# `library_target_name` (rlib/dylib/proc-macro). We use `rlib` — the default —
+# and also include `staticlib` to match the real-world case where this surfaced.
+crate-type = ["rlib", "staticlib"]
+
+[build-dependencies]
